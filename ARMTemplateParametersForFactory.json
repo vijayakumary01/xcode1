@@ -1,0 +1,1698 @@
+{
+	"$schema": "https://schema.management.azure.com/schemas/2015-01-01/deploymentParameters.json#",
+	"contentVersion": "1.0.0.0",
+	"parameters": {
+		"factoryName": {
+			"value": "A3D0DVDOPADF01T"
+		},
+		"ls_azure_efa_connectionString": {
+			"value": "DefaultEndpointsProtocol=https;AccountName=a3qaefastr01;EndpointSuffix=core.windows.net;"
+		},
+		"ls_azureblob_shir_connectionString": {
+			"value": "DefaultEndpointsProtocol=https;AccountName=@{linkedService().strorage_account_name};EndpointSuffix=core.windows.net;"
+		},
+		"ls_azurecosmos_connectionString": {
+			"value": "AccountEndpoint=@{linkedService().ServerName};Database=@{linkedService().DBName}"
+		},
+		"ls_azuresql_connectionString": {
+			"value": "Integrated Security=False;Encrypt=True;Connection Timeout=30;Data Source=@{linkedService().ServerName};Initial Catalog=@{linkedService().DbName}"
+		},
+		"ls_azuresql_mng_inst_connectionString": {
+			"value": "Integrated Security=False;Encrypt=True;Connection Timeout=30;Data Source=@{linkedService().Server_name};Initial Catalog=@{linkedService().Db_name}"
+		},
+		"ls_azuresql_shir_connectionString": {
+			"value": "Integrated Security=False;Encrypt=True;Connection Timeout=30;Data Source=@{linkedService().ServerName};Initial Catalog=@{linkedService().DbName}"
+		},
+		"ls_azuresql_source_connectionString": {
+			"value": "Integrated Security=False;Encrypt=True;Connection Timeout=30;Data Source=@{linkedService().ServerName};Initial Catalog=@{linkedService().DbName};ApplicationIntent=ReadOnly"
+		},
+		"ls_sqlserver_onprem_connectionString": {
+			"value": "Integrated Security=False;Data Source=@{linkedService().ServerName};Initial Catalog=@{linkedService().DBName};User ID=@{linkedService().UserName}"
+		},
+		"ls_azadx_shir_properties_typeProperties_endpoint": {
+			"value": "@linkedService().server_endpoint"
+		},
+		"ls_azadx_shir_properties_typeProperties_database": {
+			"value": "@linkedService().database_name"
+		},
+		"ls_blob_general_properties_typeProperties_connectionString_secretName": {
+			"value": "@linkedService().secret_nm"
+		},
+		"ls_blob_general_vnet_properties_typeProperties_connectionString_secretName": {
+			"value": "@linkedService().secret_nm"
+		},
+		"ls_databricks_properties_typeProperties_existingClusterId": {
+			"value": "@linkedService().ClusterID"
+		},
+		"ls_fs_gen_properties_typeProperties_host": {
+			"value": "@{linkedService().Fshostlink}"
+		},
+		"ls_fs_gen_properties_typeProperties_userId": {
+			"value": "@{linkedService().Fsusername}"
+		},
+		"ls_kv_dop_properties_typeProperties_baseUrl": {
+			"value": "https://a3d0dvdopkvt02t.vault.azure.net/"
+		},
+		"ls_rest_api_properties_typeProperties_url": {
+			"value": "@{linkedService().url}"
+		},
+		"ls_rest_api_properties_typeProperties_aadResourceId": {
+			"value": "https://management.azure.com/"
+		},
+		"tr_adx_hrbo_fraud_fact_load_properties_pl_adx_hrbo_fraud_fact_load_parameters_dbr_job_cluster_version": {
+			"value": "10.4.x-scala2.12"
+		},
+		"tr_adx_hrbo_fraud_fact_load_properties_pl_adx_hrbo_fraud_fact_load_parameters_dbr_job_cluster_node_type": {
+			"value": "Standard_D4ads_v5"
+		},
+		"tr_adx_hrbo_fraud_fact_load_properties_pl_adx_hrbo_fraud_fact_load_parameters_dbr_job_cluster_driver_node_type": {
+			"value": "Standard_D4ads_v5"
+		},
+		"tr_bac_counted_date_to_rods_delta_load_properties_pl_bac_tax_fact_counted_delta_data_load_parameters_watermark_tbl_name": {
+			"value": "bac_trf_return_counted"
+		},
+		"tr_bac_counted_date_to_rods_delta_load_properties_pl_bac_tax_fact_counted_delta_data_load_parameters_tgt_stg_table_nm": {
+			"value": "bac_trf_return_counted_stage"
+		},
+		"tr_bac_counted_date_to_rods_delta_load_properties_pl_bac_tax_fact_counted_delta_data_load_parameters_tgt_stg_schema": {
+			"value": "stagedata"
+		},
+		"tr_bac_counted_date_to_rods_delta_load_properties_pl_bac_tax_fact_counted_delta_data_load_parameters_tgt_schema": {
+			"value": "dbo"
+		},
+		"tr_bac_counted_date_to_rods_delta_load_properties_pl_bac_tax_fact_counted_delta_data_load_parameters_proc_name": {
+			"value": "usp_bac_trf_counted_date_stage"
+		},
+		"tr_bac_counted_date_to_rods_delta_load_properties_pl_bac_tax_fact_counted_delta_data_load_parameters_src_schema": {
+			"value": "dbo"
+		},
+		"tr_bac_counted_date_to_rods_delta_load_properties_pl_bac_tax_fact_counted_delta_data_load_parameters_src_proc_nm": {
+			"value": "Rods_Select_CountedDetails"
+		},
+		"tr_bac_counted_date_to_rods_delta_load_properties_pl_bac_tax_fact_counted_delta_data_load_parameters_tgt_tbl_name": {
+			"value": "tax_return_fact"
+		},
+		"tr_bac_counted_date_to_rods_delta_load_properties_pl_bac_tax_fact_counted_delta_data_load_parameters_src_db_nm": {
+			"value": "BAC"
+		},
+		"tr_dbr_taxfact_hive_load_daily_properties_pl_taxfact_dbr_hive_load_parameters_run_or_cancel": {
+			"value": {
+				"run_or_cancel": 1,
+				"job_id": 863649435582060
+			}
+		},
+		"tr_fin_to_trods_voided_properties_pl_voided_returns_load_parameters_target_table_name": {
+			"value": "retail_fin_voided"
+		},
+		"tr_fin_to_trods_voided_properties_pl_voided_returns_load_parameters_target_schema": {
+			"value": "dbo"
+		},
+		"tr_fin_to_trods_voided_properties_pl_voided_returns_load_parameters_target_stg_table": {
+			"value": "stg_retail_fin_voided"
+		},
+		"tr_fin_to_trods_voided_properties_pl_voided_returns_load_parameters_end_date": {
+			"value": "Convert(DateTime, DATEDIFF(DAY, 0, GETDATE()))"
+		},
+		"tr_officeBulkApi_daily_properties_pl_officebulkapi_to_trods_parameters_source_table": {
+			"value": "officeods_to_trods"
+		},
+		"tr_officeBulkApi_daily_properties_pl_officebulkapi_to_trods_parameters_source_schema": {
+			"value": "dbo"
+		},
+		"tr_officeBulkApi_daily_properties_pl_officebulkapi_to_trods_parameters_destination_schema_stg": {
+			"value": "stagedata"
+		},
+		"tr_officeBulkApi_daily_properties_pl_officebulkapi_to_trods_parameters_destination_stg_tbl": {
+			"value": "eds_getalloffices_api_stage"
+		},
+		"tr_officeBulkApi_daily_properties_pl_officebulkapi_to_trods_parameters_destination_tbl": {
+			"value": "eds_office_hierarchy"
+		},
+		"tr_software_bridge_filing_info_data_to_tax_fact_properties_pl_software_bridge_taxfact_parameters_json": {
+			"value": [
+				{
+					"src_schema_name": "dbo",
+					"src_table_name": "filing_info",
+					"tgt_schema_name": "dbo",
+					"tgt_table_name": "pmt_sw_bridge_filing_info",
+					"stg_schema_name": "stagedata",
+					"stg_table_name": "pmt_sw_bridge_filing_info_stage",
+					"watermark_tbl_name": "pmt_sw_bridge_filing_info",
+					"proc_nm": "usp_pmt_sw_bridge_filing_info_upsert",
+					"source_query": "filing_id, insert_ts as 'source_insert_ts', update_ts as 'source_update_ts', entity_cd as 'filing_entity', return_gu_id as 'service_transaction_id', tax_file_id as 'tax_file_id', tax_year_no as 'tax_year', orig_refund_type_cd as 'original_refund_type', current_status_cd as 'current_efile_status', filing_gu_id as 'filing_service_transaction_id', filing_product_cd as 'filing_product', process_state_update_ts as 'process_state_update_ts', tax_return_idx_no as 'tax_return_index', refund_type_cd as 'refund_type', product_type_cd as 'product_type', cc_uu_id as 'cc_uu_id', activation_cd as 'activation_cd', hid as 'hid', post_id as 'post_id'",
+					"src_lookup_column": [
+						"insert_ts",
+						"update_ts",
+						"process_state_update_ts",
+						"0"
+					],
+					"destination_lookup_column": [
+						"source_insert_ts",
+						"source_update_ts",
+						"process_state_update_ts",
+						"0"
+					]
+				},
+				{
+					"src_schema_name": "dbo",
+					"src_table_name": "post_info",
+					"tgt_schema_name": "dbo",
+					"tgt_table_name": "pmt_sw_bridge_post_info",
+					"stg_schema_name": "stagedata",
+					"stg_table_name": "pmt_sw_bridge_post_info_stage",
+					"watermark_tbl_name": "pmt_sw_bridge_post_info",
+					"proc_nm": "usp_pmt_sw_bridge_post_info_upsert",
+					"source_query": "post_id, update_ts as 'source_update_ts', client_id, hid, tax_return_idx_no, sending_ip_address_txt, otp_update_server_txt, insert_ts as 'source_insert_ts', load_last_year_txt, upload_file_nm, cid, install_type_cd, pricecheck_id, screen_resolution_txt, promo_cd, operating_system_nm, simple_pay_price_amt, usage_fee_amt, simple_pay_tax_amt, usage_fee_tax_amt",
+					"src_lookup_column": [
+						"update_ts",
+						"0",
+						"0",
+						"0"
+					],
+					"destination_lookup_column": [
+						"source_update_ts",
+						"0",
+						"0",
+						"0"
+					]
+				},
+				{
+					"src_schema_name": "dbo",
+					"src_table_name": "status_history",
+					"tgt_schema_name": "dbo",
+					"tgt_table_name": "pmt_sw_bridge_status_history",
+					"stg_schema_name": "stagedata",
+					"stg_table_name": "pmt_sw_bridge_status_history_stage",
+					"watermark_tbl_name": "pmt_sw_bridge_status_history",
+					"proc_nm": "usp_insert_pmt_sw_bridge_status_history",
+					"source_query": "status_history_id, insert_ts as 'source_insert_ts', filing_id, status_cd",
+					"src_lookup_column": [
+						"insert_ts",
+						"0",
+						"0",
+						"0"
+					],
+					"destination_lookup_column": [
+						"source_insert_ts",
+						"0",
+						"0",
+						"0"
+					]
+				},
+				{
+					"src_schema_name": "dbo",
+					"src_table_name": "client_info",
+					"tgt_schema_name": "dbo",
+					"tgt_table_name": "pmt_sw_bridge_client_info",
+					"stg_schema_name": "stagedata",
+					"stg_table_name": "pmt_sw_bridge_client_info_stage",
+					"watermark_tbl_name": "pmt_sw_bridge_client_info",
+					"proc_nm": "usp_pmt_sw_bridge_client_info_upsert",
+					"source_query": "client_id, hid, tp_enc_ssn_id, sp_hid, sp_enc_ssn_id, digital_gu_id, insert_ts as 'source_insert_ts', update_ts as 'source_update_ts', tp_cd, workspace_id, tp_first_nm, tp_middle_initial_txt, tp_last_nm, tp_suffix_txt, tr_address1_txt, tr_address2_txt, tr_city_nm, tr_zip_cd, phone_no, email_address_txt, auth_key_txt, otp_id, serial_no, tr_state_cd",
+					"src_lookup_column": [
+						"update_ts",
+						"0",
+						"0",
+						"0"
+					],
+					"destination_lookup_column": [
+						"source_update_ts",
+						"0",
+						"0",
+						"0"
+					]
+				}
+			]
+		},
+		"tr_taxfact_generic_hive_load_properties_pl_taxfact_generic_hive_load_parameters_notebook_path": {
+			"value": "/Workspace/HIVE_DATA_LOAD/TAXFACT_GENERIC_HIVE_LOAD"
+		},
+		"tr_taxfact_generic_hive_load_properties_pl_taxfact_generic_hive_load_parameters_tax_return_base_table_load": {
+			"value": [
+				{
+					"table_name": "tax_return_prep",
+					"delta_column": "modified_ts",
+					"watermark_key": "tax_return_prep_hive_load",
+					"created_column": "created_ts",
+					"tax_year_column": "tax_year",
+					"merge_keys": "tax_return_prep_sequence_id",
+					"zorder_columns": [
+						"service_transaction_id"
+					],
+					"proc_nm": "tax_return_prep_dbr_hive_load"
+				},
+				{
+					"table_name": "tax_return_consent",
+					"delta_column": "modified_ts",
+					"watermark_key": "tax_return_consent_hive_load",
+					"created_column": "created_ts",
+					"tax_year_column": "tax_year",
+					"merge_keys": "tax_return_consent_sequence_id",
+					"zorder_columns": [
+						"service_transaction_id"
+					],
+					"proc_nm": "tax_return_consent_dbr_hive_load"
+				},
+				{
+					"table_name": "tax_return_dependent",
+					"delta_column": "modified_ts",
+					"watermark_key": "tax_return_dependent_hive_load",
+					"created_column": "created_ts",
+					"tax_year_column": "tax_year",
+					"merge_keys": "tax_return_dependent_sequence_id",
+					"zorder_columns": [
+						"service_transaction_id",
+						"dependent_id"
+					],
+					"proc_nm": "tax_return_dependent_dbr_hive_load"
+				},
+				{
+					"table_name": "tax_return_state",
+					"delta_column": "modified_ts",
+					"watermark_key": "tax_return_state_hive_load",
+					"created_column": "created_ts",
+					"tax_year_column": "tax_year",
+					"merge_keys": "tax_return_state_sequence_id",
+					"zorder_columns": [
+						"service_transaction_id"
+					],
+					"proc_nm": "tax_return_state_dbr_hive_load"
+				},
+				{
+					"table_name": "tax_return_w2",
+					"delta_column": "modified_ts",
+					"watermark_key": "tax_return_w2_hive_load",
+					"created_column": "created_ts",
+					"tax_year_column": "tax_year",
+					"merge_keys": "tax_return_w2_sequence_id",
+					"zorder_columns": [
+						"service_transaction_id",
+						"w2_id"
+					],
+					"proc_nm": "tax_return_w2_dbr_hive_load"
+				},
+				{
+					"table_name": "tax_return_w7",
+					"delta_column": "modified_ts",
+					"watermark_key": "tax_return_w7_hive_load",
+					"created_column": "created_ts",
+					"tax_year_column": "tax_year",
+					"merge_keys": "tax_return_w7_sequence_id",
+					"zorder_columns": [
+						"service_transaction_id",
+						"w7_id"
+					],
+					"proc_nm": "tax_return_w7_dbr_hive_load"
+				},
+				{
+					"table_name": "ntps_client",
+					"delta_column": "last_updt_proc_ts",
+					"watermark_key": "ntps_client_hive_load",
+					"created_column": "cre_proc_ts",
+					"tax_year_column": "tax_year",
+					"merge_keys": "id",
+					"zorder_columns": [
+						"service_transaction_id",
+						"bwl_workspace_id"
+					],
+					"proc_nm": "ntps_client_dbr_hive_load"
+				},
+				{
+					"table_name": "tax_return_fact_amended",
+					"delta_column": "modified_timestamp_utc",
+					"watermark_key": "tax_return_fact_amended_hive_load",
+					"created_column": "created_timestamp_utc",
+					"tax_year_column": "tax_year",
+					"merge_keys": "tax_return_fact_amended_sequence_id",
+					"zorder_columns": [
+						"service_transaction_id"
+					],
+					"proc_nm": "tax_return_fact_amended_dbr_hive_load"
+				}
+			]
+		},
+		"tr_taxfact_generic_hive_load_properties_pl_taxfact_generic_hive_load_parameters_months": {
+			"value": "24"
+		},
+		"tr_taxfact_generic_hive_load_properties_pl_taxfact_generic_hive_load_parameters_tax_return_form_load": {
+			"value": [
+				{
+					"table_name": "tax_return_output_form",
+					"delta_column": "modified_timestamp",
+					"watermark_key": "tax_return_output_form_hive_load",
+					"created_column": "created_timestamp",
+					"tax_year_column": "tax_year",
+					"merge_keys": "tax_return_output_form_sequence_id",
+					"zorder_columns": [
+						"service_transaction_id"
+					],
+					"proc_nm": "tax_return_output_form_dbr_hive_load"
+				},
+				{
+					"table_name": "tax_return_form",
+					"delta_column": "modified_ts",
+					"watermark_key": "tax_return_form_hive_load",
+					"created_column": "created_ts",
+					"tax_year_column": "tax_year",
+					"merge_keys": "tax_return_forms_sequence_id",
+					"zorder_columns": [
+						"service_transaction_id"
+					],
+					"proc_nm": "tax_return_form_dbr_hive_load"
+				},
+				{
+					"table_name": "tax_return_form_1040",
+					"delta_column": "modified_ts",
+					"watermark_key": "tax_return_form_1040_hive_load",
+					"created_column": "created_ts",
+					"tax_year_column": "tax_year",
+					"merge_keys": "tax_return_form_1040_sequence_id",
+					"zorder_columns": [
+						"service_transaction_id",
+						"form_1040_id"
+					],
+					"proc_nm": "tax_return_form_1040_dbr_hive_load"
+				}
+			]
+		},
+		"tr_taxfact_generic_hive_load_properties_pl_taxfact_generic_hive_load_parameters_tax_return_fact_subset_load": {
+			"value": [
+				{
+					"table_name": "tax_return_state_fact",
+					"delta_column": "last_updt_proc_ts",
+					"watermark_key": "tax_return_state_fact_hive_load",
+					"created_column": "cre_proc_ts",
+					"tax_year_column": "tax_yr_no",
+					"merge_keys": "retn_ods_id",
+					"zorder_columns": [
+						"service_transaction_id"
+					],
+					"proc_nm": "tax_return_state_fact_dbr_hive_load"
+				},
+				{
+					"table_name": "tax_return_w2_fact",
+					"delta_column": "last_updt_proc_ts",
+					"watermark_key": "tax_return_w2_fact_hive_load",
+					"created_column": "cre_proc_ts",
+					"tax_year_column": "",
+					"merge_keys": "service_transaction_seq_id",
+					"zorder_columns": [
+						"service_transaction_id"
+					],
+					"proc_nm": "tax_return_w2_fact_dbr_hive_load"
+				},
+				{
+					"table_name": "tax_return_1099_fact",
+					"delta_column": "created_ts",
+					"watermark_key": "tax_return_1099_fact_hive_load",
+					"created_column": "created_ts",
+					"tax_year_column": "",
+					"merge_keys": "tax_return_1099_seq_id",
+					"zorder_columns": [
+						"service_transaction_id"
+					],
+					"proc_nm": "tax_return_1099_fact_dbr_hive_load"
+				},
+				{
+					"table_name": "tax_return_fact_dependent",
+					"delta_column": "modified_timestamp_utc",
+					"watermark_key": "tax_return_fact_dependent_hive_load",
+					"created_column": "created_timestamp_utc",
+					"tax_year_column": "tax_year",
+					"merge_keys": "dependent_id_dop",
+					"zorder_columns": [
+						"service_transaction_id"
+					],
+					"proc_nm": "tax_return_fact_dependent_dbr_hive_load"
+				},
+				{
+					"table_name": "tax_return_workflow_fact",
+					"delta_column": "modified_timestamp",
+					"watermark_key": "tax_return_workflow_fact_hive_load",
+					"created_column": "created_timestamp",
+					"tax_year_column": "",
+					"merge_keys": "service_transaction_seq_id",
+					"zorder_columns": [
+						"service_transaction_id"
+					],
+					"proc_nm": "tax_return_workflow_fact_dbr_hive_load"
+				}
+			]
+		},
+		"tr_taxfact_generic_hive_load_properties_pl_taxfact_generic_hive_load_parameters_tax_return_minitom_load": {
+			"value": [
+				{
+					"table_name": "tax_return_form_1040_schedule_a",
+					"delta_column": "modified_ts",
+					"watermark_key": "tax_return_form_1040_schedule_a_hive_load",
+					"created_column": "created_ts",
+					"tax_year_column": "tax_year",
+					"merge_keys": "tax_return_form_1040_schedule_a_sequence_id",
+					"zorder_columns": [
+						"service_transaction_id",
+						"schedule_a_id"
+					],
+					"proc_nm": "tax_return_form_1040_schedule_a_dbr_hive_load"
+				},
+				{
+					"table_name": "tax_return_form_1040_schedule_b",
+					"delta_column": "modified_ts",
+					"watermark_key": "tax_return_form_1040_schedule_b_hive_load",
+					"created_column": "created_ts",
+					"tax_year_column": "tax_year",
+					"merge_keys": "tax_return_form_1040_schedule_b_sequence_id",
+					"zorder_columns": [
+						"service_transaction_id",
+						"schedule_b_id"
+					],
+					"proc_nm": "tax_return_form_1040_schedule_b_dbr_hive_load"
+				},
+				{
+					"table_name": "tax_return_form_1040_schedule_c",
+					"delta_column": "modified_ts",
+					"watermark_key": "tax_return_form_1040_schedule_c_hive_load",
+					"created_column": "created_ts",
+					"tax_year_column": "tax_year",
+					"merge_keys": "tax_return_form_1040_schedule_c_sequence_id",
+					"zorder_columns": [
+						"service_transaction_id",
+						"schedule_c_id"
+					],
+					"proc_nm": "tax_return_form_1040_schedule_c_dbr_hive_load"
+				},
+				{
+					"table_name": "tax_return_form_1040_schedule_d",
+					"delta_column": "modified_ts",
+					"watermark_key": "tax_return_form_1040_schedule_d_hive_load",
+					"created_column": "created_ts",
+					"tax_year_column": "tax_year",
+					"merge_keys": "tax_return_form_1040_schedule_d_sequence_id",
+					"zorder_columns": [
+						"service_transaction_id",
+						"schedule_d_id"
+					],
+					"proc_nm": "tax_return_form_1040_schedule_d_dbr_hive_load"
+				},
+				{
+					"table_name": "tax_return_form_1040_schedule_e",
+					"delta_column": "modified_ts",
+					"watermark_key": "tax_return_form_1040_schedule_e_hive_load",
+					"created_column": "created_ts",
+					"tax_year_column": "tax_year",
+					"merge_keys": "tax_return_form_1040_schedule_e_sequence_id",
+					"zorder_columns": [
+						"service_transaction_id",
+						"schedule_e_id",
+						"partnership_or_scorp_id"
+					],
+					"proc_nm": "tax_return_form_1040_schedule_e_dbr_hive_load"
+				},
+				{
+					"table_name": "tax_return_form_1040_schedule_f",
+					"delta_column": "modified_ts",
+					"watermark_key": "tax_return_form_1040_schedule_f_hive_load",
+					"created_column": "created_ts",
+					"tax_year_column": "tax_year",
+					"merge_keys": "tax_return_form_1040_schedule_f_sequence_id",
+					"zorder_columns": [
+						"service_transaction_id",
+						"schedule_f_id"
+					],
+					"proc_nm": "tax_return_form_1040_schedule_f_dbr_hive_load"
+				}
+			]
+		},
+		"tr_taxfact_generic_hive_load_properties_pl_taxfact_generic_hive_load_parameters_hrbo_fact_load": {
+			"value": [
+				{
+					"table_name": "hrbo_fraud_fact",
+					"delta_column": "generated_timestamp",
+					"watermark_key": "hrbo_fraud_fact_hive_load",
+					"created_column": "created_timestamp",
+					"tax_year_column": "tax_season",
+					"merge_keys": "hrbo_fraud_fact_sequence_id",
+					"zorder_columns": [
+						"service_transaction_id",
+						"fraud_service_transaction_id"
+					],
+					"proc_nm": "hrbo_fraud_fact_dbr_hive_load"
+				},
+				{
+					"table_name": "hrbo_reporting_event_fact",
+					"delta_column": "event_ts_cst",
+					"watermark_key": "hrbo_reporting_event_fact_hive_load",
+					"created_column": "created_ts_utc",
+					"tax_year_column": "tax_season",
+					"merge_keys": "id",
+					"zorder_columns": [
+						"service_transaction_id"
+					],
+					"proc_nm": "hrbo_reporting_event_fact_dbr_hive_load"
+				},
+				{
+					"table_name": "hrbo_user_taxproreview_indicator_change_fact",
+					"delta_column": "modified_ts_utc",
+					"watermark_key": "hrbo_user_taxproreview_ind_chg_fact_hive_load",
+					"created_column": "created_ts_utc",
+					"tax_year_column": "tax_season",
+					"merge_keys": "id",
+					"zorder_columns": [
+						"hrbo_user_taxproreview_indicator_change_sequence_id",
+						"hrbo_user_id"
+					],
+					"proc_nm": "hrbo_user_taxproreview_ind_chg_dbr_hive_load"
+				},
+				{
+					"table_name": "hrbo_user_fact",
+					"delta_column": "modified_ts_utc",
+					"watermark_key": "hrbo_user_fact_hive_load",
+					"created_column": "created_ts_utc",
+					"tax_year_column": "tax_season",
+					"merge_keys": "id",
+					"zorder_columns": [
+						"service_transaction_id"
+					],
+					"proc_nm": "hrbo_user_fact_dbr_hive_load"
+				},
+				{
+					"table_name": "hrbo_federal_state_interview_fact",
+					"delta_column": "modified_ts_utc",
+					"watermark_key": "hrbo_federal_state_interview_fact_hive_load",
+					"created_column": "created_ts_utc",
+					"tax_year_column": "tax_season",
+					"merge_keys": "id",
+					"zorder_columns": [
+						"service_transaction_id"
+					],
+					"proc_nm": "hrbo_federal_state_interview_fact_dbr_hive_load"
+				},
+				{
+					"table_name": "hrbo_user_returntype_change_fact",
+					"delta_column": "modified_ts_utc",
+					"watermark_key": "hrbo_user_returntype_change_fact_hive_load",
+					"created_column": "created_ts_utc",
+					"tax_year_column": "tax_season",
+					"merge_keys": "id",
+					"zorder_columns": [
+						"service_transaction_id"
+					],
+					"proc_nm": "hrbo_user_returntype_change_fact_dbr_hive_load"
+				},
+				{
+					"table_name": "hrbo_federal_state_interview_fact_ty2026",
+					"delta_column": "modified_ts_utc",
+					"watermark_key": "hrbo_federal_state_interview_fact_ty2026_hive_load",
+					"created_column": "created_ts_utc",
+					"tax_year_column": "tax_season",
+					"merge_keys": "id",
+					"zorder_columns": [
+						"service_transaction_id"
+					],
+					"proc_nm": "hrbo_federal_state_interview_fact_ty2026_dbr_hive_load"
+				},
+				{
+					"table_name": "hrbo_pts_user_status_change_fact_ty2026",
+					"delta_column": "modified_ts_utc",
+					"watermark_key": "hrbo_pts_user_status_change_fact_ty2026_hive_load",
+					"created_column": "created_ts_utc",
+					"tax_year_column": "",
+					"merge_keys": "id",
+					"zorder_columns": [
+						"service_transaction_id"
+					],
+					"proc_nm": "hrbo_pts_user_status_change_fact_ty2026_dbr_hive_load"
+				},
+				{
+					"table_name": "hrbo_reporting_event_fact_ty2026",
+					"delta_column": "event_ts_cst",
+					"watermark_key": "hrbo_reporting_event_fact_ty2026_hive_load",
+					"created_column": "created_ts_utc",
+					"tax_year_column": "tax_season",
+					"merge_keys": "id",
+					"zorder_columns": [
+						"service_transaction_id"
+					],
+					"proc_nm": "hrbo_reporting_event_fact_ty2026_dbr_hive_load"
+				},
+				{
+					"table_name": "hrbo_user_fact_ty2026",
+					"delta_column": "modified_ts_utc",
+					"watermark_key": "hrbo_user_fact_ty2026_hive_load",
+					"created_column": "created_ts_utc",
+					"tax_year_column": "tax_season",
+					"merge_keys": "id",
+					"zorder_columns": [
+						"service_transaction_id"
+					],
+					"proc_nm": "hrbo_user_fact_ty2026_dbr_hive_load"
+				},
+				{
+					"table_name": "hrbo_user_returntype_change_fact_ty2026",
+					"delta_column": "modified_ts_utc",
+					"watermark_key": "hrbo_user_returntype_change_fact_ty2026_hive_load",
+					"created_column": "created_ts_utc",
+					"tax_year_column": "tax_season",
+					"merge_keys": "id",
+					"zorder_columns": [
+						"service_transaction_id"
+					],
+					"proc_nm": "hrbo_user_returntype_change_fact_ty2026_dbr_hive_load"
+				},
+				{
+					"table_name": "hrbo_user_taxproreview_indicator_change_fact_ty2026",
+					"delta_column": "modified_ts_utc",
+					"watermark_key": "hrbo_user_taxproreview_ind_chg_fact_ty2026_hive_load",
+					"created_column": "created_ts_utc",
+					"tax_year_column": "tax_season",
+					"merge_keys": "id",
+					"zorder_columns": [
+						"hrbo_user_taxproreview_indicator_change_ty2026_sequence_id",
+						"hrbo_user_id"
+					],
+					"proc_nm": "hrbo_user_taxproreview_ind_chg_fact_ty2026_dbr_hive_load"
+				}
+			]
+		},
+		"tr_txo_to_trods_properties_pl_txo_execution_master_parameters_json": {
+			"value": [
+				{
+					"dest_table": "pmt_txo_mscs_receipt",
+					"src_table": "MSCS_Receipt",
+					"dest_schema": "rods",
+					"src_schema": "dbo",
+					"dest_lookup_column": [
+						"created_on",
+						"modified_on",
+						"void_TS"
+					],
+					"src_lookup_column": [
+						"Createdon",
+						"Modifiedon",
+						"Voiddate"
+					],
+					"lookup_default_value": [
+						"'1900-01-01'",
+						"'1900-01-01'",
+						"'1900-01-01'"
+					],
+					"stg_dest_table": "pmt_txo_mscs_receipt_stg",
+					"stg_dest_schema": "rods",
+					"src_column_list": "transactionid,Userid AS user_id,transactiontype,transactiondate,cybtransactionnumber,cybavscode,cybcc_number,bill_to_fname,bill_to_lname,bill_to_apartment,bill_to_street,bill_to_city,bill_to_state,bill_to_zip,bill_to_country,order_id,total,ecp_routing_no,ecp_account_no,csc_number,cc_expmonth,cc_expyear,coupon_code,payanytime,paymentprocessor,void,voiddate,createdon,createdby,cc_hash,ecp_hash,merchantid,reconciliationid,ecpconsenttimestamp,requesttoken,racfedrefund,racfee,serverip,salestaxcity,salestaxcounty,salestaxzip,cc_number,modifiedon,modifiedby,totaldiscount,totalearlyseasondiscount"
+				},
+				{
+					"dest_table": "pmt_txo_mscs_receipt_item",
+					"src_table": "MSCS_receipt_item",
+					"dest_schema": "rods",
+					"src_schema": "dbo",
+					"dest_lookup_column": [
+						"created_on",
+						"refund_TS",
+						"0"
+					],
+					"src_lookup_column": [
+						"Createdon",
+						"Refund_date",
+						"0"
+					],
+					"lookup_default_value": [
+						"'1900-01-01'",
+						"'1900-01-01'",
+						"0"
+					],
+					"stg_dest_table": "pmt_txo_mscs_receipt_item_stg",
+					"stg_dest_schema": "rods",
+					"src_column_list": "userid,receiptid,order_id,transactionid,SKU as sku,quantity,adjusted_price,type,refund_date,salestax,refund_reason,refunded_by,createdon,createdby,statecode,county,subsku,baseprice,lateseasonprice,promocode"
+				}
+			]
+		},
+		"tr_txo_to_trods_properties_pl_txo_execution_master_parameters_runtype": {
+			"value": 0
+		},
+		"tr_txo_to_trods_properties_pl_txo_execution_master_parameters_json_TaxFact": {
+			"value": [
+				{
+					"dest_table": "pmt_txo_mscs_receipt",
+					"src_table": "MSCS_Receipt",
+					"dest_schema": "dbo",
+					"src_schema": "dbo",
+					"dest_lookup_column": [
+						"created_on",
+						"modified_on",
+						"void_TS"
+					],
+					"src_lookup_column": [
+						"Createdon",
+						"Modifiedon",
+						"Voiddate"
+					],
+					"lookup_default_value": [
+						"'1900-01-01'",
+						"'1900-01-01'",
+						"'1900-01-01'"
+					],
+					"stg_dest_table": "pmt_txo_mscs_receipt_stg",
+					"stg_dest_schema": "dbo",
+					"src_column_list": "transactionid,Userid AS user_id,transactiontype,transactiondate,cybtransactionnumber,cybavscode,cybcc_number,bill_to_fname,bill_to_lname,bill_to_apartment,bill_to_street,bill_to_city,bill_to_state,bill_to_zip,bill_to_country,order_id,total,ecp_routing_no,ecp_account_no,csc_number,cc_expmonth,cc_expyear,coupon_code,payanytime,paymentprocessor,void,voiddate,createdon,createdby,cc_hash,ecp_hash,merchantid,reconciliationid,ecpconsenttimestamp,requesttoken,racfedrefund,racfee,serverip,salestaxcity,salestaxcounty,salestaxzip,cc_number,modifiedon,modifiedby,totaldiscount,totalearlyseasondiscount"
+				},
+				{
+					"dest_table": "pmt_txo_mscs_receipt_item",
+					"src_table": "MSCS_receipt_item",
+					"dest_schema": "dbo",
+					"src_schema": "dbo",
+					"dest_lookup_column": [
+						"created_on",
+						"refund_TS",
+						"0"
+					],
+					"src_lookup_column": [
+						"Createdon",
+						"Refund_date",
+						"0"
+					],
+					"lookup_default_value": [
+						"'1900-01-01'",
+						"'1900-01-01'",
+						"0"
+					],
+					"stg_dest_table": "pmt_txo_mscs_receipt_item_stg",
+					"stg_dest_schema": "dbo",
+					"src_column_list": "userid,receiptid,order_id,transactionid,SKU as sku,quantity,adjusted_price,type,refund_date,salestax,refund_reason,refunded_by,createdon,createdby,statecode,county,subsku,baseprice,lateseasonprice,promocode"
+				}
+			]
+		},
+		"tr_txo_to_trods_properties_pl_txo_execution_master_parameters_date_folder": {
+			"value": "@formatDateTime(convertTimeZone(utcNow(),'UTC','Central Standard Time'),'yyyyMMdd')"
+		},
+		"tr_txo_to_trods_properties_pl_txo_execution_master_parameters_src_table_nm_diag": {
+			"value": "UsersDiagLog"
+		},
+		"tr_txo_to_trods_properties_pl_txo_execution_master_parameters_src_blob_diag": {
+			"value": "txo_diag_src"
+		},
+		"tr_txo_to_trods_properties_pl_txo_execution_master_parameters_start_date": {
+			"value": "0"
+		},
+		"tr_txo_to_trods_properties_pl_txo_execution_master_parameters_end_date": {
+			"value": "0"
+		},
+		"tr_txo_to_trods_efile_properties_pl_txo_efile_upsert_master_parameters_json": {
+			"value": [
+				{
+					"dest_db": "TaxFact_qa",
+					"dest_table": "txo_efilelaststatus",
+					"src_table": "EFileLastStatus",
+					"dest_schema": "dbo",
+					"src_schema": "dbo",
+					"proc_name": "usp_txo_efilelaststatus_upsert",
+					"dest_lookup_column": [
+						"src_created_on",
+						"src_modified_on",
+						"0"
+					],
+					"src_lookup_column": [
+						"Createdon",
+						"Modifiedon",
+						"0"
+					],
+					"lookup_default_value": [
+						"'1900-01-01'",
+						"'1900-01-01'",
+						"0"
+					],
+					"stg_dest_table": "stg_txo_efilelaststatus",
+					"stg_dest_schema": "dbo",
+					"src_column_list": "ID AS id,UserID AS user_id, ReturnType AS return_type,Status AS status,CreatedOn AS src_created_on,ModifiedOn  AS src_modified_on,lastUpdate AS src_last_update,[PaymentMethod] AS payment_method,[WebReturnType] AS web_return_type, 2 AS source_flag"
+				},
+				{
+					"dest_db": "TaxFact_qa",
+					"dest_table": "txo_efilestatus",
+					"src_table": "EFileStatus",
+					"dest_schema": "dbo",
+					"src_schema": "dbo",
+					"proc_name": "usp_txo_efilestatus_upsert",
+					"dest_lookup_column": [
+						"src_created_on",
+						"src_modified_on",
+						"0"
+					],
+					"src_lookup_column": [
+						"Createdon",
+						"Modifiedon",
+						"0"
+					],
+					"lookup_default_value": [
+						"'1900-01-01'",
+						"'1900-01-01'",
+						"0"
+					],
+					"stg_dest_table": "stg_txo_efilestatus",
+					"stg_dest_schema": "dbo",
+					"src_column_list": "ID AS id,UserID AS user_id,ReturnType AS return_type,ProcessStatecode AS process_state_code,CreatedOn AS src_created_on,ModifiedOn  AS src_modified_on,2 AS source_flag,ErrorCode AS error_code"
+				}
+			]
+		},
+		"tr_txo_to_trods_efile_ty2026_properties_pl_txo_efile_upsert_master_ty2026_parameters_json": {
+			"value": [
+				{
+					"dest_db": "TaxFact_qa",
+					"dest_table": "txo_efilelaststatus_ty2026",
+					"src_table": "EFileLastStatus",
+					"dest_schema": "dbo",
+					"src_schema": "dbo",
+					"proc_name": "usp_txo_efilelaststatus_ty2026_upsert",
+					"dest_lookup_column": [
+						"src_created_on",
+						"src_modified_on",
+						"0"
+					],
+					"src_lookup_column": [
+						"Createdon",
+						"Modifiedon",
+						"0"
+					],
+					"lookup_default_value": [
+						"'1900-01-01'",
+						"'1900-01-01'",
+						"0"
+					],
+					"stg_dest_table": "stg_txo_efilelaststatus_ty2026",
+					"stg_dest_schema": "stagedata",
+					"src_column_list": "ID AS id,UserID AS user_id, ReturnType AS return_type,Status AS status,CreatedOn AS src_created_on,ModifiedOn  AS src_modified_on,lastUpdate AS src_last_update,[PaymentMethod] AS payment_method,[WebReturnType] AS web_return_type, 2 AS source_flag"
+				},
+				{
+					"dest_db": "TaxFact_qa",
+					"dest_table": "txo_efilestatus_ty2026",
+					"src_table": "EFileStatus",
+					"dest_schema": "dbo",
+					"src_schema": "dbo",
+					"proc_name": "usp_txo_efilestatus_ty2026_upsert",
+					"dest_lookup_column": [
+						"src_created_on",
+						"src_modified_on",
+						"0"
+					],
+					"src_lookup_column": [
+						"Createdon",
+						"Modifiedon",
+						"0"
+					],
+					"lookup_default_value": [
+						"'1900-01-01'",
+						"'1900-01-01'",
+						"0"
+					],
+					"stg_dest_table": "stg_txo_efilestatus_ty2026",
+					"stg_dest_schema": "stagedata",
+					"src_column_list": "ID AS id,UserID AS user_id,ReturnType AS return_type,ProcessStatecode AS process_state_code,CreatedOn AS src_created_on,ModifiedOn  AS src_modified_on,2 AS source_flag,ErrorCode AS error_code"
+				}
+			]
+		},
+		"tr_txo_to_trods_ty2026_properties_pl_txo_execution_master_ty2026_parameters_json": {
+			"value": [
+				{
+					"dest_table": "pmt_txo_mscs_receipt_ty2026",
+					"src_table": "MSCS_Receipt",
+					"dest_schema": "rods",
+					"src_schema": "dbo",
+					"dest_lookup_column": [
+						"created_on",
+						"modified_on",
+						"void_TS"
+					],
+					"src_lookup_column": [
+						"Createdon",
+						"Modifiedon",
+						"Voiddate"
+					],
+					"lookup_default_value": [
+						"'1900-01-01'",
+						"'1900-01-01'",
+						"'1900-01-01'"
+					],
+					"stg_dest_table": "pmt_txo_mscs_receipt_ty2026_stg",
+					"stg_dest_schema": "rods",
+					"src_column_list": "transactionid,Userid AS user_id,transactiontype,transactiondate,cybtransactionnumber,cybavscode,cybcc_number,bill_to_fname,bill_to_lname,bill_to_apartment,bill_to_street,bill_to_city,bill_to_state,bill_to_zip,bill_to_country,order_id,total,ecp_routing_no,ecp_account_no,csc_number,cc_expmonth,cc_expyear,coupon_code,payanytime,paymentprocessor,void,voiddate,createdon,createdby,cc_hash,ecp_hash,merchantid,reconciliationid,ecpconsenttimestamp,requesttoken,racfedrefund,racfee,serverip,salestaxcity,salestaxcounty,salestaxzip,cc_number,modifiedon,modifiedby,totaldiscount,totalearlyseasondiscount"
+				},
+				{
+					"dest_table": "pmt_txo_mscs_receipt_item_ty2026",
+					"src_table": "MSCS_receipt_item",
+					"dest_schema": "rods",
+					"src_schema": "dbo",
+					"dest_lookup_column": [
+						"created_on",
+						"refund_TS",
+						"0"
+					],
+					"src_lookup_column": [
+						"Createdon",
+						"Refund_date",
+						"0"
+					],
+					"lookup_default_value": [
+						"'1900-01-01'",
+						"'1900-01-01'",
+						"0"
+					],
+					"stg_dest_table": "pmt_txo_mscs_receipt_item_ty2026_stg",
+					"stg_dest_schema": "rods",
+					"src_column_list": "userid,receiptid,order_id,transactionid,SKU as sku,quantity,adjusted_price,type,refund_date,salestax,refund_reason,refunded_by,createdon,createdby,statecode,county,subsku,baseprice,lateseasonprice,promocode"
+				}
+			]
+		},
+		"tr_txo_to_trods_ty2026_properties_pl_txo_execution_master_ty2026_parameters_runtype": {
+			"value": 0
+		},
+		"tr_txo_to_trods_ty2026_properties_pl_txo_execution_master_ty2026_parameters_json_TaxFact": {
+			"value": [
+				{
+					"dest_table": "pmt_txo_mscs_receipt_ty2026",
+					"src_table": "MSCS_Receipt",
+					"dest_schema": "dbo",
+					"src_schema": "dbo",
+					"dest_lookup_column": [
+						"created_on",
+						"modified_on",
+						"void_TS"
+					],
+					"src_lookup_column": [
+						"Createdon",
+						"Modifiedon",
+						"Voiddate"
+					],
+					"lookup_default_value": [
+						"'1900-01-01'",
+						"'1900-01-01'",
+						"'1900-01-01'"
+					],
+					"stg_dest_table": "pmt_txo_mscs_receipt_ty2026_stg",
+					"stg_dest_schema": "dbo",
+					"src_column_list": "transactionid,Userid AS user_id,transactiontype,transactiondate,cybtransactionnumber,cybavscode,cybcc_number,bill_to_fname,bill_to_lname,bill_to_apartment,bill_to_street,bill_to_city,bill_to_state,bill_to_zip,bill_to_country,order_id,total,ecp_routing_no,ecp_account_no,csc_number,cc_expmonth,cc_expyear,coupon_code,payanytime,paymentprocessor,void,voiddate,createdon,createdby,cc_hash,ecp_hash,merchantid,reconciliationid,ecpconsenttimestamp,requesttoken,racfedrefund,racfee,serverip,salestaxcity,salestaxcounty,salestaxzip,cc_number,modifiedon,modifiedby,totaldiscount,totalearlyseasondiscount"
+				},
+				{
+					"dest_table": "pmt_txo_mscs_receipt_item_ty2026",
+					"src_table": "MSCS_receipt_item",
+					"dest_schema": "dbo",
+					"src_schema": "dbo",
+					"dest_lookup_column": [
+						"created_on",
+						"refund_TS",
+						"0"
+					],
+					"src_lookup_column": [
+						"Createdon",
+						"Refund_date",
+						"0"
+					],
+					"lookup_default_value": [
+						"'1900-01-01'",
+						"'1900-01-01'",
+						"0"
+					],
+					"stg_dest_table": "pmt_txo_mscs_receipt_item_ty2026_stg",
+					"stg_dest_schema": "dbo",
+					"src_column_list": "userid,receiptid,order_id,transactionid,SKU as sku,quantity,adjusted_price,type,refund_date,salestax,refund_reason,refunded_by,createdon,createdby,statecode,county,subsku,baseprice,lateseasonprice,promocode"
+				}
+			]
+		},
+		"tr_txo_to_trods_ty2026_properties_pl_txo_execution_master_ty2026_parameters_date_folder": {
+			"value": "@formatDateTime(convertTimeZone(utcNow(),'UTC','Central Standard Time'),'yyyyMMdd')"
+		},
+		"tr_txo_to_trods_ty2026_properties_pl_txo_execution_master_ty2026_parameters_src_table_nm_diag": {
+			"value": "UsersDiagLog"
+		},
+		"tr_txo_to_trods_ty2026_properties_pl_txo_execution_master_ty2026_parameters_src_blob_diag": {
+			"value": "txo_diag_src"
+		},
+		"tr_txo_to_trods_ty2026_properties_pl_txo_execution_master_ty2026_parameters_start_date": {
+			"value": "0"
+		},
+		"tr_txo_to_trods_ty2026_properties_pl_txo_execution_master_ty2026_parameters_end_date": {
+			"value": "0"
+		},
+		"tr_udm_to_trods_uc_delta_load_properties_pl_udm_uc_hive_generic_load_parameters_udm_generic_load": {
+			"value": [
+				{
+					"table_name": "virtual_assistant_interaction_fact",
+					"schema_name": "interaction",
+					"delta_column": "udm_modified_timestamp_cst",
+					"watermark_key": "virtual_assistant_interaction_fact_hive_uc_load",
+					"created_column": "udm_created_timestamp_cst",
+					"notebook_path": "/Workspace/HIVE_DATA_LOAD/UDM_GENERIC_HIVE_LOAD",
+					"source_procedure_name": "feed_dataops_virtual_assistant_interaction_fact",
+					"months": "24",
+					"merge_keys": "conversation_id",
+					"zorder_columns": [
+						"virtual_assistant_interaction_fact_sequence_id"
+					],
+					"proc_nm": "virtual_assistant_interaction_fact_delta_load"
+				},
+				{
+					"table_name": "contact_fact",
+					"schema_name": "bidata",
+					"delta_column": "udm_modified_timestamp_cst",
+					"watermark_key": "contact_fact_hive_uc_load",
+					"created_column": "udm_created_timestamp_cst",
+					"notebook_path": "/Workspace/HIVE_DATA_LOAD/UDM_GENERIC_HIVE_LOAD",
+					"source_procedure_name": "feed_dataops_contact_fact",
+					"months": "24",
+					"merge_keys": "contact_fact_sequence_id",
+					"zorder_columns": [
+						"contact_fact_sequence_id"
+					],
+					"proc_nm": "contact_fact_delta_load"
+				},
+				{
+					"table_name": "agent_dimension",
+					"schema_name": "bidata",
+					"delta_column": "udm_modified_timestamp_cst",
+					"watermark_key": "agent_dimension_uc_load",
+					"created_column": "udm_created_timestamp_cst",
+					"notebook_path": "/Workspace/HIVE_DATA_LOAD/UDM_GENERIC_HIVE_LOAD",
+					"source_procedure_name": "feed_dataops_agent_dimension",
+					"months": "24",
+					"merge_keys": "agent_dimension_sequence_id",
+					"zorder_columns": [
+						"agent_dimension_sequence_id"
+					],
+					"proc_nm": "agent_dimension_delta_load"
+				},
+				{
+					"table_name": "point_of_contact_dimension",
+					"schema_name": "bidata",
+					"delta_column": "udm_modified_timestamp_cst",
+					"watermark_key": "point_of_contact_dimension_uc_load",
+					"created_column": "udm_created_timestamp_cst",
+					"notebook_path": "/Workspace/HIVE_DATA_LOAD/UDM_GENERIC_HIVE_LOAD",
+					"source_procedure_name": "feed_dataops_point_of_contact_dimension",
+					"months": "24",
+					"merge_keys": "point_of_contact_dimension_sequence_id",
+					"zorder_columns": [
+						"point_of_contact_dimension_sequence_id"
+					],
+					"proc_nm": "point_of_contact_dimension_delta_load"
+				},
+				{
+					"table_name": "date_dimension",
+					"schema_name": "dbo",
+					"delta_column": "udm_modified_timestamp",
+					"watermark_key": "date_dimension_uc_load",
+					"created_column": "udm_created_timestamp",
+					"notebook_path": "/Workspace/HIVE_DATA_LOAD/UDM_GENERIC_HIVE_LOAD",
+					"source_procedure_name": "feed_dataops_date_dimension",
+					"months": "24",
+					"merge_keys": "date_dimension_sequence_id",
+					"zorder_columns": [
+						"date_dimension_sequence_id"
+					],
+					"proc_nm": "date_dimension_delta_load"
+				},
+				{
+					"table_name": "time_dimension",
+					"schema_name": "dbo",
+					"delta_column": "udm_modified_timestamp_cst",
+					"watermark_key": "time_dimension_uc_load",
+					"created_column": "udm_created_timestamp_cst",
+					"notebook_path": "/Workspace/HIVE_DATA_LOAD/UDM_GENERIC_HIVE_LOAD",
+					"source_procedure_name": "feed_dataops_time_dimension",
+					"months": "24",
+					"merge_keys": "time_dimension_sequence_id",
+					"zorder_columns": [
+						"time_dimension_sequence_id"
+					],
+					"proc_nm": "time_dimension_delta_load"
+				},
+				{
+					"table_name": "entity_hierarchy_dimension",
+					"schema_name": "interaction",
+					"delta_column": "udm_modified_timestamp_cst",
+					"watermark_key": "entity_hierarchy_dimension_uc_load",
+					"created_column": "udm_created_timestamp_cst",
+					"notebook_path": "/Workspace/HIVE_DATA_LOAD/UDM_GENERIC_HIVE_LOAD",
+					"source_procedure_name": "feed_dataops_entity_hierarchy_dimension",
+					"months": "24",
+					"merge_keys": "entity_hierarchy_dimension_sequence_id",
+					"zorder_columns": [
+						"entity_hierarchy_dimension_sequence_id"
+					],
+					"proc_nm": "entity_hierarchy_dimension_delta_load"
+				},
+				{
+					"table_name": "skill_reference",
+					"schema_name": "dbo",
+					"delta_column": "udm_modified_timestamp_cst",
+					"watermark_key": "skill_reference_uc_load",
+					"created_column": "udm_created_timestamp_cst",
+					"notebook_path": "/Workspace/HIVE_DATA_LOAD/UDM_GENERIC_HIVE_LOAD",
+					"source_procedure_name": "feed_dataops_skill_reference",
+					"months": "24",
+					"merge_keys": "skill_reference_sequence_id",
+					"zorder_columns": [
+						"skill_reference_sequence_id"
+					],
+					"proc_nm": "skill_reference_delta_load"
+				},
+				{
+					"table_name": "fraud_confusion_matrix",
+					"schema_name": "zz",
+					"delta_column": "udm_modified_timestamp_utc",
+					"watermark_key": "fraud_confusion_matrix_uc_load",
+					"created_column": "udm_created_timestamp_utc",
+					"notebook_path": "/Workspace/HIVE_DATA_LOAD/UDM_GENERIC_HIVE_LOAD",
+					"source_procedure_name": "feed_dataops_fraud_confusion_matrix",
+					"months": "24",
+					"merge_keys": "service_transaction_id",
+					"zorder_columns": [
+						"service_transaction_id"
+					],
+					"proc_nm": "fraud_confusion_matrix_delta_load"
+				},
+				{
+					"table_name": "service_transaction_revenue_fact",
+					"schema_name": "revenue",
+					"delta_column": "udm_modified_timestamp",
+					"watermark_key": "service_transaction_revenue_fact_uc_load",
+					"created_column": "udm_created_timestamp",
+					"notebook_path": "/Workspace/HIVE_DATA_LOAD/UDM_GENERIC_HIVE_LOAD",
+					"source_procedure_name": "feed_dataops_service_transaction_revenue_fact",
+					"months": "24",
+					"merge_keys": "service_transaction_id",
+					"zorder_columns": [
+						"service_transaction_id"
+					],
+					"proc_nm": "service_transaction_revenue_fact_delta_load"
+				},
+				{
+					"table_name": "hrbo_taxprep_fact",
+					"schema_name": "bidata",
+					"delta_column": "udm_modified_timestamp",
+					"watermark_key": "hrbo_taxprep_fact_uc_load",
+					"created_column": "udm_created_timestamp",
+					"notebook_path": "/Workspace/HIVE_DATA_LOAD/UDM_GENERIC_HIVE_LOAD",
+					"source_procedure_name": "feed_dataops_hrbo_taxprep_fact_v",
+					"months": "24",
+					"merge_keys": "service_transaction_id",
+					"zorder_columns": [
+						"service_transaction_id"
+					],
+					"proc_nm": "hrbo_taxprep_fact_delta_load"
+				}
+			]
+		},
+		"CloudSHIR-DOP_properties_typeProperties_linkedInfo_resourceId": {
+			"value": "/subscriptions/f1125437-a545-401b-928b-7733b29861e7/resourcegroups/a3ishbshrrsg01t/providers/Microsoft.DataFactory/factories/A3ISHBSHRADF02T/integrationruntimes/A3ISHBSHR01DEV"
+		},
+		"PE_DOP_DBR_properties_privateLinkResourceId": {
+			"value": "/subscriptions/32db0376-524a-43c6-8b9e-abceef07d038/resourceGroups/A3D0DVDOPRSG01T/providers/Microsoft.Databricks/workspaces/a3d0dvdopdbr01t"
+		},
+		"PE_DOP_DBR_properties_groupId": {
+			"value": "databricks_ui_api"
+		},
+		"PE_DOP_DBR_properties_fqdns": {
+			"value": [
+				"adb-7396750914459602.2.azuredatabricks.net"
+			]
+		},
+		"PE_EFA_FileStorage_properties_privateLinkResourceId": {
+			"value": "/subscriptions/3d66dc2c-7be9-474a-89fe-1a00b0511b0e/resourceGroups/A3QAEFARSG01D/providers/Microsoft.Storage/storageAccounts/a3qaefastr01"
+		},
+		"PE_EFA_FileStorage_properties_groupId": {
+			"value": "file"
+		},
+		"PE_EFA_FileStorage_properties_fqdns": {
+			"value": [
+				"a3qaefastr01.file.core.windows.net"
+			]
+		},
+		"PE_TXO_SQLserver_01_properties_privateLinkResourceId": {
+			"value": "/subscriptions/3d66dc2c-7be9-474a-89fe-1a00b0511b0e/resourceGroups/A3DVDBARSG01/providers/Microsoft.Sql/servers/a3qatxopsq01"
+		},
+		"PE_TXO_SQLserver_01_properties_groupId": {
+			"value": "sqlServer"
+		},
+		"PE_TXO_SQLserver_01_properties_fqdns": {
+			"value": [
+				"a3qatxopsq01.database.windows.net"
+			]
+		},
+		"PE_TXO_SQLserver_02_properties_privateLinkResourceId": {
+			"value": "/subscriptions/3d66dc2c-7be9-474a-89fe-1a00b0511b0e/resourceGroups/A3DVDBARSG01/providers/Microsoft.Sql/servers/a3qatxopsq02"
+		},
+		"PE_TXO_SQLserver_02_properties_groupId": {
+			"value": "sqlServer"
+		},
+		"PE_TXO_SQLserver_02_properties_fqdns": {
+			"value": [
+				"a3qatxopsq02.database.windows.net"
+			]
+		},
+		"PE_blob_storage_properties_privateLinkResourceId": {
+			"value": "/subscriptions/32db0376-524a-43c6-8b9e-abceef07d038/resourceGroups/A3D0DVDOPRSG01T/providers/Microsoft.Storage/storageAccounts/a3d0dvdopstr03t"
+		},
+		"PE_blob_storage_properties_groupId": {
+			"value": "blob"
+		},
+		"PE_edp_platinum_db_properties_privateLinkResourceId": {
+			"value": "/subscriptions/fc4ecd27-49dd-47d0-8275-e9b956845d55/resourceGroups/A3Q0QADSARSG01T/providers/Microsoft.Sql/servers/a3q0qadsapsq01t"
+		},
+		"PE_edp_platinum_db_properties_groupId": {
+			"value": "sqlServer"
+		},
+		"pe_azuresql_udm_properties_privateLinkResourceId": {
+			"value": "/subscriptions/ce4888ee-a3a8-44d5-aa3b-9d72e28adb47/resourceGroups/A3D1DVUDMRSG01T/providers/Microsoft.Sql/servers/a3d1dvudmpsq01t"
+		},
+		"pe_azuresql_udm_properties_groupId": {
+			"value": "sqlServer"
+		},
+		"pe_bac_sqlserver_properties_privateLinkResourceId": {
+			"value": "/subscriptions/ce4888ee-a3a8-44d5-aa3b-9d72e28adb47/resourceGroups/A3D1DVBACRSG01T/providers/Microsoft.Sql/servers/a3d1dvbacpsq01t"
+		},
+		"pe_bac_sqlserver_properties_groupId": {
+			"value": "sqlServer"
+		},
+		"pe_blob_storage_01t_properties_privateLinkResourceId": {
+			"value": "/subscriptions/32db0376-524a-43c6-8b9e-abceef07d038/resourceGroups/A3D0DVDOPRSG01T/providers/Microsoft.Storage/storageAccounts/a3d0dvdopstr01t"
+		},
+		"pe_blob_storage_01t_properties_groupId": {
+			"value": "blob"
+		},
+		"pe_dop_log_db_properties_privateLinkResourceId": {
+			"value": "/subscriptions/32db0376-524a-43c6-8b9e-abceef07d038/resourceGroups/A3D0DVDOPRSG01T/providers/Microsoft.Sql/servers/a3d0dvdoppsq07t"
+		},
+		"pe_dop_log_db_properties_groupId": {
+			"value": "sqlServer"
+		},
+		"pe_fin_db_properties_privateLinkResourceId": {
+			"value": "/subscriptions/3d66dc2c-7be9-474a-89fe-1a00b0511b0e/resourceGroups/A3QAFINRSG01T/providers/Microsoft.Sql/managedInstances/a3qafinmsq01"
+		},
+		"pe_fin_db_properties_groupId": {
+			"value": "managedInstance"
+		},
+		"pe_ntfe_trods_sqlserver_properties_privateLinkResourceId": {
+			"value": "/subscriptions/3d66dc2c-7be9-474a-89fe-1a00b0511b0e/resourceGroups/A3DVDBARSG01/providers/Microsoft.Sql/servers/a3dvtdopsq01"
+		},
+		"pe_ntfe_trods_sqlserver_properties_groupId": {
+			"value": "sqlServer"
+		},
+		"pe_ntfe_trods_sqlserver_properties_fqdns": {
+			"value": [
+				"a3dvtdopsq01.database.windows.net"
+			]
+		},
+		"pe_software_bridge_properties_privateLinkResourceId": {
+			"value": "/subscriptions/3d66dc2c-7be9-474a-89fe-1a00b0511b0e/resourceGroups/A3DVDBARSG01/providers/Microsoft.Sql/servers/a3dvsmtpsq01"
+		},
+		"pe_software_bridge_properties_groupId": {
+			"value": "sqlServer"
+		},
+		"pe_trods_lnp_sqlserver_properties_privateLinkResourceId": {
+			"value": "/subscriptions/ac99e728-328b-4e62-a0ab-a24636c0efa6/resourceGroups/A3LPDOPRSG01T/providers/Microsoft.Sql/servers/a3lpdoppsq01t"
+		},
+		"pe_trods_lnp_sqlserver_properties_groupId": {
+			"value": "sqlServer"
+		},
+		"pe_trods_lnp_sqlserver_properties_fqdns": {
+			"value": [
+				"a3lpdoppsq01t.database.windows.net"
+			]
+		},
+		"pe_trods_sqlserver_properties_privateLinkResourceId": {
+			"value": "/subscriptions/32db0376-524a-43c6-8b9e-abceef07d038/resourceGroups/A3D0DVDOPRSG01T/providers/Microsoft.Sql/servers/a3d0dvdoppsq01t"
+		},
+		"pe_trods_sqlserver_properties_groupId": {
+			"value": "sqlServer"
+		},
+		"pe_trods_sqlserver_properties_fqdns": {
+			"value": [
+				"a3d0dvdoppsq01t.database.windows.net"
+			]
+		},
+		"pe_txo_sqlserver_01t_properties_privateLinkResourceId": {
+			"value": "/subscriptions/1c28b2d4-1e70-4318-93e5-b4d10e62032e/resourceGroups/A3Q1Q3TXORSG01T/providers/Microsoft.Sql/servers/a3q1q3txopsq01t"
+		},
+		"pe_txo_sqlserver_01t_properties_groupId": {
+			"value": "sqlServer"
+		},
+		"pe_txo_sqlserver_01t_TY24_properties_privateLinkResourceId": {
+			"value": "/subscriptions/1c28b2d4-1e70-4318-93e5-b4d10e62032e/resourceGroups/A3Q1Q4TXORSG01T/providers/Microsoft.Sql/servers/a3q1q4txopsq01t"
+		},
+		"pe_txo_sqlserver_01t_TY24_properties_groupId": {
+			"value": "sqlServer"
+		},
+		"pe_txo_sqlserver_01t_TY25_properties_privateLinkResourceId": {
+			"value": "/subscriptions/1c28b2d4-1e70-4318-93e5-b4d10e62032e/resourceGroups/A3Q1Q5TXORSG01T/providers/Microsoft.Sql/servers/a3q1q5txopsq01t"
+		},
+		"pe_txo_sqlserver_01t_TY25_properties_groupId": {
+			"value": "sqlServer"
+		},
+		"pe_txo_sqlserver_02t_properties_privateLinkResourceId": {
+			"value": "/subscriptions/1c28b2d4-1e70-4318-93e5-b4d10e62032e/resourceGroups/A3Q1Q3TXORSG01T/providers/Microsoft.Sql/servers/a3q1q3txopsq02t"
+		},
+		"pe_txo_sqlserver_02t_properties_groupId": {
+			"value": "sqlServer"
+		},
+		"pe_txo_sqlserver_02t_TY24_properties_privateLinkResourceId": {
+			"value": "/subscriptions/1c28b2d4-1e70-4318-93e5-b4d10e62032e/resourceGroups/A3Q1Q4TXORSG01T/providers/Microsoft.Sql/servers/a3q1q4txopsq02t"
+		},
+		"pe_txo_sqlserver_02t_TY24_properties_groupId": {
+			"value": "sqlServer"
+		},
+		"pe_txo_sqlserver_02t_TY25_properties_privateLinkResourceId": {
+			"value": "/subscriptions/1c28b2d4-1e70-4318-93e5-b4d10e62032e/resourceGroups/A3Q1Q5TXORSG01T/providers/Microsoft.Sql/servers/a3q1q5txopsq02t"
+		},
+		"pe_txo_sqlserver_02t_TY25_properties_groupId": {
+			"value": "sqlServer"
+		},
+		"pe_txo_sqlserver_3t_properties_privateLinkResourceId": {
+			"value": "/subscriptions/1c28b2d4-1e70-4318-93e5-b4d10e62032e/resourceGroups/A3Q1PQTXORSG01T/providers/Microsoft.Sql/servers/a3q1pqtxopsq01t"
+		},
+		"pe_txo_sqlserver_3t_properties_groupId": {
+			"value": "sqlServer"
+		},
+		"pe_wc_sqlserver_properties_privateLinkResourceId": {
+			"value": "/subscriptions/fc4ecd27-49dd-47d0-8275-e9b956845d55/resourceGroups/A3Q0QAWCPRSG01T/providers/Microsoft.Sql/servers/a3q0qawcppsq01t"
+		},
+		"pe_wc_sqlserver_properties_groupId": {
+			"value": "sqlServer"
+		},
+		"default_properties_gp_adf_instance_name_value": {
+			"value": "a3d0dvdopadf01t"
+		},
+		"default_properties_gp_bw_stream_job_id_value": {
+			"value": "195707836490496"
+		},
+		"default_properties_gp_databricks_cluster_ID_value": {
+			"value": "1004-103811-vr6wu1cg"
+		},
+		"default_properties_gp_databricks_workspace_url_value": {
+			"value": "https://adb-7396750914459602.2.azuredatabricks.net"
+		},
+		"default_properties_gp_trods_dbname_value": {
+			"value": "TaxReturnODS"
+		},
+		"default_properties_gp_trods_extract_dbname_value": {
+			"value": "TaxReturnODSExtract"
+		},
+		"default_properties_gp_trods_keyvault_url_value": {
+			"value": "https://a3d0dvdopkvt02t.vault.azure.net/secrets/DOP-DBR-ACCESS-TOKEN?api-version=7.1"
+		},
+		"default_properties_gp_trods_servername_value": {
+			"value": "a3d0dvdoppsq01t.database.windows.net"
+		},
+		"default_properties_gp_txo_dbname_value": {
+			"value": "TY25_QA_System_HRTaxMasterDB"
+		},
+		"default_properties_gp_txo_servername_value": {
+			"value": "a3q1q5txopsq01t.database.windows.net"
+		},
+		"default_properties_gp_txo_userdata_dbnames_value": {
+			"value": [
+				{
+					"database_name": "TY25_QA_System_HRTaxDB01",
+					"server_name": "a3q1q5txopsq02t.database.windows.net"
+				},
+				{
+					"database_name": "TY25_QA_System_HRTaxDB02",
+					"server_name": "a3q1q5txopsq02t.database.windows.net"
+				}
+			]
+		},
+		"default_properties_gp_txo_dbname_ty2026_value": {
+			"value": "TY26_QA_System_HRTaxMasterDB"
+		},
+		"default_properties_gp_txo_servername_ty2026_value": {
+			"value": "a3q1q6txopsq01t.database.windows.net"
+		},
+		"default_properties_gp_txo_userdata_dbnames_ty2026_value": {
+			"value": [
+				{
+					"database_name": "TY26_QA_System_HRTaxDB01",
+					"server_name": "a3q1q6txopsq02t.database.windows.net"
+				},
+				{
+					"database_name": "TY26_QA_System_HRTaxDB02",
+					"server_name": "a3q1q6txopsq02t.database.windows.net"
+				}
+			]
+		},
+		"default_properties_gp_wc_dbname_value": {
+			"value": "workcenter_qa"
+		},
+		"default_properties_gp_wc_servername_value": {
+			"value": "a3q0qawcppsq01t.database.windows.net,1433"
+		},
+		"default_properties_gp_tods_misc_dbname_value": {
+			"value": "tax_ods_misc_ts23"
+		},
+		"default_properties_gp_tods_sqlserver_servername_value": {
+			"value": " a3qaentmsq01.782c048e915a.database.windows.net"
+		},
+		"default_properties_gp_orp_source_endpoint_value": {
+			"value": "https://a3q0qaorpcdb01t.documents.azure.com:443/"
+		},
+		"default_properties_gp_orp_source_database_value": {
+			"value": "ORPQA"
+		},
+		"default_properties_gp_orp_target_endpoint_value": {
+			"value": "https://a3q0qaorpcdb01t.documents.azure.com:443/"
+		},
+		"default_properties_gp_orp_target_database_value": {
+			"value": "ORPQA"
+		},
+		"default_properties_gp_orp_source_secret_value": {
+			"value": "ORP-SOURCE-SECRET-KEY"
+		},
+		"default_properties_gp_orp_target_secret_value": {
+			"value": "ORP-TARGET-SECRET-KEY"
+		},
+		"default_properties_gp_tods_dbname_value": {
+			"value": "TAX_RETURN_ODS"
+		},
+		"default_properties_gp_tods_servername_value": {
+			"value": "a3dvtdopsq01.database.windows.net"
+		},
+		"default_properties_gp_dopstr01_blobstorage_scrt_key_value": {
+			"value": "A3D0DVDOPSTR01T-CONNECTION-STRING"
+		},
+		"default_properties_gp_orp_cosmos_region_value": {
+			"value": [
+				"Central US"
+			]
+		},
+		"default_properties_gp_bw_cluster_ID_value": {
+			"value": "0525-222958-xyaaenzk"
+		},
+		"default_properties_gp_bw_tax_stream_job_id_value": {
+			"value": "726017118743539"
+		},
+		"default_properties_gp_bw_pmt_stream_job_id_value": {
+			"value": "870213364238744"
+		},
+		"default_properties_gp_dna_filesystem_hostlink_value": {
+			"value": "\\\\hrbinc.hrblock.net\\dfsroot\\Devcore\\"
+		},
+		"default_properties_gp_dna_filesystem_username_value": {
+			"value": "HRBINC\\SVC-ASYS-TODSNP"
+		},
+		"default_properties_gp_hrbs_blob_to_adls_stream_job_id_value": {
+			"value": "587954271504346"
+		},
+		"default_properties_gp_hrbs_adls_to_sql_stream_job_id_value": {
+			"value": "983326078702692"
+		},
+		"default_properties_gp_orp_invoices_stream_job_id_value": {
+			"value": "715467564598250"
+		},
+		"default_properties_gp_orp_receipts_stream_job_id_value": {
+			"value": "957930739575485"
+		},
+		"default_properties_gp_bwo_cosmos_stream_job_id_value": {
+			"value": "557741695419856"
+		},
+		"default_properties_gp_bwo_delta_stream_job_id_value": {
+			"value": "241032434541598"
+		},
+		"default_properties_gp_rwu_taxdata_stream_delta_to_sql_job_id_value": {
+			"value": "87855816758578"
+		},
+		"default_properties_gp_rwu_nontaxdata_cosmos_to_delta_job_id_value": {
+			"value": "1085592616808501"
+		},
+		"default_properties_gp_ntps_stream_blob_to_adls_job_id_value": {
+			"value": "783565633569585"
+		},
+		"default_properties_gp_ntps_stream_adls_to_sql_job_id_value": {
+			"value": "352895213029262"
+		},
+		"default_properties_gp_taxfact_dbname_value": {
+			"value": "TaxFact_DEV"
+		},
+		"default_properties_gp_trs_stream_blob_to_adls_job_id_value": {
+			"value": "26464099544796"
+		},
+		"default_properties_gp_trs_stream_adls_to_sql_job_id_value": {
+			"value": "325452074147471"
+		},
+		"default_properties_gp_orp_storage_to_delta_job_id_value": {
+			"value": "450519192846594"
+		},
+		"default_properties_gp_orp_delta_to_sql_job_id_value": {
+			"value": "292208711846192"
+		},
+		"default_properties_gp_bwl_tax_stream_blob_to_adls_job_id_value": {
+			"value": "988257022093106"
+		},
+		"default_properties_gp_bwl_tax_stream_adls_to_sql_job_id_value": {
+			"value": "90959537655424"
+		},
+		"default_properties_gp_bwl_pmt_stream_blob_to_adls_job_id_value": {
+			"value": "425560061788846"
+		},
+		"default_properties_gp_bwl_pmt_stream_adls_to_sql_job_id_value": {
+			"value": "388441119926579"
+		},
+		"default_properties_gp_databricks_bwo_insert_merge_cluster_ID_value": {
+			"value": "0525-023554-eusqzpva"
+		},
+		"default_properties_gp_databricks_bw_insert_merge_cluster_ID_value": {
+			"value": "0525-023554-eusqzpva"
+		},
+		"default_properties_gp_databricks_orp_insert_merge_cluster_ID_value": {
+			"value": "0525-023554-eusqzpva"
+		},
+		"default_properties_gp_databricks_rwu_insert_merge_cluster_ID_value": {
+			"value": "0525-023554-eusqzpva"
+		},
+		"default_properties_gp_software_bridge_server_name_value": {
+			"value": "a3dvsmtpsq01.database.windows.net"
+		},
+		"default_properties_gp_software_bridge_db_name_value": {
+			"value": "bnk_software_bridge_25"
+		},
+		"default_properties_gp_dop_log_servername_value": {
+			"value": " a3d0dvdoppsq07t.database.windows.net"
+		},
+		"default_properties_gp_dop_log_dbname_value": {
+			"value": "doplogdb_dev"
+		},
+		"default_properties_gp_fin_cloud_server_value": {
+			"value": "a3qafinmsq01.913ab4323bba.database.windows.net"
+		},
+		"default_properties_gp_txo_log_dbname_value": {
+			"value": "TY25_QA_System_HRTaxLogDB"
+		},
+		"default_properties_gp_txo_log_dbname_ty2026_value": {
+			"value": "TY26_QA_System_HRTaxLogDB"
+		},
+		"default_properties_gp_BWL_QA_job_id_value": {
+			"value": "QA_ONLY"
+		},
+		"default_properties_gp_txo_blob_value": {
+			"value": "taxdata-ts2027-ty2025-txo"
+		},
+		"default_properties_gp_txo_blob_ty2026_value": {
+			"value": "taxdata-ts2027-ty2026-txo"
+		},
+		"default_properties_gp_blob_raw_adls_connection_string_value": {
+			"value": "A3D0DVDOPSTR01T-CONNECTION-STRING"
+		},
+		"default_properties_gp_edp_platinum_db_name_value": {
+			"value": "EDP_PLATINUM_DB"
+		},
+		"default_properties_gp_edp_platinum_server_name_value": {
+			"value": "a3q0qadsapsq01t.database.windows.net"
+		},
+		"default_properties_gp_ete_delta_to_sql_job_id_value": {
+			"value": "225797347958399"
+		},
+		"default_properties_gp_ete_blob_to_delta_job_id_value": {
+			"value": "857376920851362"
+		},
+		"default_properties_gp_adx_frd_server_endpoint_value": {
+			"value": "https://private-a3d0dvfrdadx01t.centralus.kusto.windows.net"
+		},
+		"default_properties_gp_adx_frd_database_name_value": {
+			"value": "FraudScoreTransactionLogs"
+		},
+		"default_properties_gp_txo_tax_delta_stream_job_id_value": {
+			"value": "579026539210144"
+		},
+		"default_properties_gp_databricks_txo_stream_cluster_ID_value": {
+			"value": "0525-023554-eusqzpva"
+		},
+		"default_properties_gp_txo_tax_sql_stream_job_id_value": {
+			"value": "73138034445071"
+		},
+		"default_properties_gp_txo_pmt_blob_to_delta_stream_job_id_value": {
+			"value": "208651480469397"
+		},
+		"default_properties_gp_txo_pmt_delta_to_sql_stream_job_id_value": {
+			"value": "1021190950580350"
+		},
+		"default_properties_gp_bac_server_name_value": {
+			"value": "a3d1dvbacpsq01t.database.windows.net"
+		},
+		"default_properties_gp_bac_db_name_value": {
+			"value": "BAC"
+		},
+		"default_properties_gp_inods_servername_value": {
+			"value": "a3d0dvdoppsq01t.database.windows.net"
+		},
+		"default_properties_gp_inods_dbname_value": {
+			"value": "InteractionOds"
+		},
+		"default_properties_gp_officebulk_api_url_new_value": {
+			"value": "https://blockapi-qa.hrblock.net/edp/eods/officebulk-new/Office/v2/GetAllOffices?includeClosed=1"
+		},
+		"default_properties_gp_dotcom_stream_job_id_value": {
+			"value": "190705213705722"
+		},
+		"default_properties_gp_oprpriceestimator_stream_job_id_value": {
+			"value": "456119560223459"
+		},
+		"default_properties_gp_databricks_orppriceestimator_insert_merge_cluster_ID_value": {
+			"value": "0525-023554-eusqzpva"
+		},
+		"default_properties_gp_udm_server_name_value": {
+			"value": "a3d1dvudmpsq01t.database.windows.net"
+		},
+		"default_properties_gp_udm_db_name_value": {
+			"value": "UDM_QA"
+		},
+		"default_properties_gp_dop_raw_storage_account_name_value": {
+			"value": "a3d0dvdopstr03t"
+		},
+		"default_properties_gp_dop_raw_storage_secret_key_value": {
+			"value": "DOP-STR03-SECRET-KEY"
+		},
+		"default_properties_gp_index_defragmentation_value": {
+			"value": "TaxFact_DEV.dbo.tax_return_fact,TaxFact_DEV.dbo.tax_return_workflow_fact"
+		},
+		"default_properties_gp_efa_delta_stream_job_id_value": {
+			"value": "463369392496884"
+		},
+		"default_properties_gp_efa_blob_stream_job_id_value": {
+			"value": "253367766171421"
+		},
+		"default_properties_gp_databricks_efa_insert_merge_cluster_ID_value": {
+			"value": "0525-023554-eusqzpva"
+		},
+		"default_properties_gp_ciam_frauddata_stream_job_id_value": {
+			"value": "665786189033003"
+		},
+		"default_properties_gp_databricks_ciamfraud_insert_merge_cluster_ID_value": {
+			"value": "1004-103811-vr6wu1cg"
+		},
+		"default_properties_gp_fin_db_nm_value": {
+			"value": "FIN"
+		},
+		"default_properties_gp_taxfact_index_optimize_values_value": {
+			"value": "TaxFact_DEV.dbo.tax_return_fact,-TaxFact_DEV.dbo.tax_return_fact.PK_tax_return_fact,TaxFact_DEV.dbo.tax_return_workflow_fact"
+		},
+		"default_properties_gp_trods_index_defragmentation_value": {
+			"value": "TaxReturnODS.dbo.taxreturn_eds_amended"
+		},
+		"default_properties_gp_trods_index_optimize_values_value": {
+			"value": "TaxReturnODS.dbo.taxreturn_eds_amended"
+		}
+	}
+}
